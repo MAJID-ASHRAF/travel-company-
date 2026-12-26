@@ -5,7 +5,9 @@ const destinationNames = ['opening', 'srinagar', 'gulmarg', 'pahalgam', 'sonamar
 for (const name of destinationNames) {
   const photoPath = `public/destinations/${name}.jpg`;
   const desktopPath = `public/destinations/${name}.webp`;
+  const desktopAvifPath = `public/destinations/${name}.avif`;
   const mobilePath = `public/destinations/${name}-mobile.webp`;
+  const mobileAvifPath = `public/destinations/${name}-mobile.avif`;
   const depthPath = `public/destinations/${name}-depth.jpg`;
 
   await sharp(photoPath)
@@ -14,9 +16,19 @@ for (const name of destinationNames) {
     .toFile(desktopPath);
 
   await sharp(photoPath)
+    .resize(1920, 1080, { fit: 'cover', position: 'attention' })
+    .avif({ quality: 62, effort: 5 })
+    .toFile(desktopAvifPath);
+
+  await sharp(photoPath)
     .resize(960, 1600, { fit: 'cover', position: 'attention' })
     .webp({ quality: 72, effort: 5 })
     .toFile(mobilePath);
+
+  await sharp(photoPath)
+    .resize(960, 1600, { fit: 'cover', position: 'attention' })
+    .avif({ quality: 55, effort: 5 })
+    .toFile(mobileAvifPath);
 
   const { data: luminance, info } = await sharp(photoPath)
     .resize(1024, 576, { fit: 'cover', position: 'attention' })

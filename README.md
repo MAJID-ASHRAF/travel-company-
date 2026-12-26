@@ -78,6 +78,7 @@ npm run build
 | `npm run test:e2e` | Run Playwright end-to-end tests |
 | `npm run db:generate` | Generate Drizzle migrations from the schema |
 | `npm run db:migrate` | Apply database migrations |
+| `npm run prepare:seasonal-assets` | Create AVIF and mobile derivatives for seasonal WebP source photos |
 
 ## Destination assets
 

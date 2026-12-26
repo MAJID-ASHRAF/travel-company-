@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { KashmirJourney } from '@/components/KashmirJourney';
+import { seasonKeys, stopKeys } from '@/data/kashmirPhotos';
 import { AppConfig } from '@/utils/AppConfig';
 
 type IndexPageProps = {
@@ -21,5 +24,12 @@ export default async function Index(props: IndexPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  return <KashmirJourney siteName={AppConfig.name} />;
+  const availableSeasons = seasonKeys.filter((season) =>
+    stopKeys.every((stop) => {
+      const base = join(process.cwd(), 'public', 'destinations', stop, season);
+      return ['.webp', '.avif', '-mobile.webp', '-mobile.avif'].every((suffix) => existsSync(`${base}${suffix}`));
+    }),
+  );
+
+  return <KashmirJourney siteName={AppConfig.name} availableSeasons={availableSeasons} />;
 }
