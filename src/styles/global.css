@@ -1,0 +1,97 @@
+@layer theme, base, clerk, components, utilities; /* Ensure Clerk is compatible with Tailwind CSS v4 */
+
+@import 'tailwindcss';
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 8% 5%, rgb(232 220 195 / 48%), transparent 34rem),
+    linear-gradient(180deg, #faf8f3 0%, #f5f3ed 48%, #fff 100%);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.journey-scene canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.journey-fallback {
+  overflow: hidden;
+  background: #263e49;
+}
+
+.journey-fallback-photo,
+.journey-fallback-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.journey-fallback-photo img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.journey-scene canvas ~ .journey-fallback {
+  opacity: 0;
+}
+
+.season-particles span {
+  position: absolute;
+  top: -8vh;
+  left: calc(var(--particle-x, 50) * 1%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 72%);
+  animation: journey-fall var(--particle-duration, 15s) linear infinite;
+  animation-delay: var(--particle-delay, 0s);
+  opacity: 0;
+}
+
+.season-particles span:nth-child(1) { --particle-x: 4; --particle-delay: -2s; --particle-duration: 17s; }
+.season-particles span:nth-child(2) { --particle-x: 11; --particle-delay: -10s; --particle-duration: 21s; }
+.season-particles span:nth-child(3) { --particle-x: 19; --particle-delay: -5s; --particle-duration: 18s; }
+.season-particles span:nth-child(4) { --particle-x: 27; --particle-delay: -14s; --particle-duration: 23s; }
+.season-particles span:nth-child(5) { --particle-x: 34; --particle-delay: -8s; --particle-duration: 19s; }
+.season-particles span:nth-child(6) { --particle-x: 42; --particle-delay: -3s; --particle-duration: 22s; }
+.season-particles span:nth-child(7) { --particle-x: 50; --particle-delay: -12s; --particle-duration: 16s; }
+.season-particles span:nth-child(8) { --particle-x: 58; --particle-delay: -6s; --particle-duration: 20s; }
+.season-particles span:nth-child(9) { --particle-x: 66; --particle-delay: -17s; --particle-duration: 24s; }
+.season-particles span:nth-child(10) { --particle-x: 74; --particle-delay: -9s; --particle-duration: 18s; }
+.season-particles span:nth-child(11) { --particle-x: 82; --particle-delay: -4s; --particle-duration: 22s; }
+.season-particles span:nth-child(12) { --particle-x: 90; --particle-delay: -15s; --particle-duration: 19s; }
+.season-particles span:nth-child(13) { --particle-x: 97; --particle-delay: -7s; --particle-duration: 21s; }
+.season-particles span:nth-child(14) { --particle-x: 15; --particle-delay: -18s; --particle-duration: 25s; }
+.season-particles span:nth-child(15) { --particle-x: 39; --particle-delay: -11s; --particle-duration: 17s; }
+.season-particles span:nth-child(16) { --particle-x: 61; --particle-delay: -1s; --particle-duration: 23s; }
+.season-particles span:nth-child(17) { --particle-x: 79; --particle-delay: -13s; --particle-duration: 20s; }
+.season-particles span:nth-child(18) { --particle-x: 94; --particle-delay: -16s; --particle-duration: 24s; }
+
+.season-particles--winter span { opacity: 0.72; }
+.season-particles--spring span { width: 7px; height: 4px; border-radius: 70% 30% 70% 30%; background: #f7c9d0; opacity: 0.62; }
+.season-particles--autumn span { width: 8px; height: 5px; border-radius: 70% 30% 70% 30%; background: #dc8b45; opacity: 0.72; }
+.season-particles--summer span { opacity: 0; }
+
+@keyframes journey-fall {
+  0% { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+  100% { transform: translate3d(4vw, 115vh, 0) rotate(330deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .season-particles span {
+    animation: none;
+  }
+}

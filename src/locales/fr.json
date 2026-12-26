@@ -1,0 +1,127 @@
+{
+  "RootLayout": {
+    "home_link": "Accueil",
+    "about_link": "A propos",
+    "counter_link": "Compteur",
+    "portfolio_link": "Portfolio",
+    "sign_in_link": "Se connecter",
+    "sign_up_link": "S'inscrire"
+  },
+  "BaseTemplate": {
+    "description": "Code de d?marrage pour Next.js avec Tailwind CSS",
+    "footer_text": "? {year} {name}. Fait avec <author></author>.",
+    "main_navigation_label": "Navigation principale"
+  },
+  "Index": {
+    "meta_title": "Pr?sentation de Next.js Boilerplate",
+    "meta_description": "Next js Boilerplate est le code de d?marrage parfait pour votre projet. Construisez votre application React avec le framework Next.js.",
+    "sponsors_title": "Partenaires",
+    "zap_emoji_label": "?clair"
+  },
+  "Counter": {
+    "meta_title": "Compteur",
+    "meta_description": "Un exemple d'op?ration DB",
+    "security_powered_by": "S?curit?, d?tection de bot et rate limiting propuls?s par"
+  },
+  "CounterForm": {
+    "presentation": "Le compteur est stock? dans la base de donn?es et incr?ment? par la valeur que vous fournissez.",
+    "label_increment": "Incr?menter de",
+    "button_increment": "Incr?menter",
+    "error_increment_range": "La valeur doit ?tre entre 1 et 3"
+  },
+  "CurrentCount": {
+    "count": "Nombre : {count}"
+  },
+  "About": {
+    "meta_title": "A propos",
+    "meta_description": "A propos description",
+    "about_paragraph": "Bienvenue sur notre page ? propos ! Nous sommes une ?quipe de passionn?s et d?vou?s ? la cr?ation de logiciels.",
+    "translation_powered_by": "Traduction propuls?e par"
+  },
+  "Portfolio": {
+    "meta_title": "Portfolio",
+    "meta_description": "Bienvenue sur la page de mon portfolio !",
+    "presentation": "Bienvenue sur ma page portfolio ! Vous trouverez ici une collection soigneusement organis?e de mon travail et de mes r?alisations. ? travers ce portfolio, je mets en valeur mon expertise, ma cr?ativit? et la valeur que je peux apporter ? vos projets.",
+    "portfolio_name": "Portfolio {name}",
+    "error_reporting_powered_by": "Rapport d'erreur propuls? par"
+  },
+  "PortfolioSlug": {
+    "meta_title": "Portfolio {slug}",
+    "meta_description": "Description du Portfolio {slug}",
+    "header": "Portfolio {slug}",
+    "content": "Cr?? un ensemble de mat?riel promotionnel et d'?l?ments de marquage pour un ?v?nement d'entreprise. Con?u un th?me visuellement unifi?, englobant un logo, des affiches, des banni?res et des actifs num?riques. Int?grer l'identit? de marque du client tout en l'insufflant ? une approche contemporaine et innovante.",
+    "code_review_powered_by": "Code review propuls? par"
+  },
+  "SignIn": {
+    "meta_title": "Se connecter",
+    "meta_description": "Connectez-vous ? votre compte avec facilit?."
+  },
+  "SignUp": {
+    "meta_title": "S'inscrire",
+    "meta_description": "Cr?ez un compte facilement gr?ce ? notre processus d'inscription intuitif."
+  },
+  "Dashboard": {
+    "hello_message": "Bonjour {email}!",
+    "alternative_message": "Besoin de fonctionnalit?s avanc?es ? Multi-tenant et ?quipes, r?les et permissions, Shadcn UI, typage de bout en bout avec oRPC, paiement Stripe, mode clair / sombre. Essayez <url></url>.",
+    "max_message": "Ou, besoin d'une stack d'auth auto-h?berg?e (Better Auth) ? Essayez <url></url>."
+  },
+  "DashboardLayout": {
+    "meta_title": "Tableau de bord",
+    "meta_description": "G?rez votre compte depuis le tableau de bord.",
+    "dashboard_link": "Tableau de bord",
+    "user_profile_link": "G?rer votre compte",
+    "sign_out": "Se d?connecter"
+  },
+  "LocaleSwitcher": {
+    "change_language": "Changer de langue"
+  },
+  "JourneyPage": {
+    "meta_title": "Une vallee, un voyage | Avenue Travel",
+    "meta_description": "Apercu defilant d’un voyage en cinq etapes au Cachemire.",
+    "scroll_region_label": "Parcourir le voyage au Cachemire",
+    "route_label": "Cachemire · cinq etapes",
+    "checkpoint_label": "Etape du parcours {number}",
+    "placeholder_copy": "Decouvrez les paysages du Cachemire au fil du parcours.",
+    "best_season_label": "Meilleure saison",
+    "season_label": "Choisir une saison",
+    "seasons": {
+      "spring": "Printemps",
+      "summer": "Ete",
+      "autumn": "Automne",
+      "winter": "Hiver"
+    },
+    "scroll_hint": "Faites defiler pour avancer sur le parcours",
+    "plan_trip": "Preparer ce voyage",
+    "enquiry_label": "Derniere etape",
+    "enquiry_title": "Demande de voyage",
+    "enquiry_placeholder": "Les details de reservation seront ajoutes ici.",
+    "loading": "Chargement de la vallee…",
+    "stops": {
+      "opening": {
+        "name": "La vallee du Cachemire",
+        "copy": "Commencez au-dessus d’une mer de nuages, la ou les sommets enneiges s’ouvrent sur la vallee. Suivez les montagnes jusqu’a l’eau.",
+        "best_season": "Du printemps a l’automne."
+      },
+      "srinagar": {
+        "name": "Srinagar",
+        "copy": "Traversez le lac Dal en shikara, entre les house-boats sculptes et les jardins insulaires. Les contreforts du Zabarwan bordent l’eau.",
+        "best_season": "Le printemps pour les jardins, ou l’automne pour les couleurs des chinars."
+      },
+      "gulmarg": {
+        "name": "Gulmarg",
+        "copy": "Survolez les forets de cedres vers les champs de neige et les grands panoramas alpins. En ete, les prairies prennent le relais.",
+        "best_season": "L’hiver pour la neige, l’ete pour les prairies."
+      },
+      "pahalgam": {
+        "name": "Pahalgam",
+        "copy": "Suivez la riviere Lidder a travers les pins et une vaste vallee verdoyante. Prenez la route de montagne sans vous presser.",
+        "best_season": "De la fin du printemps au debut de l’automne."
+      },
+      "sonamarg": {
+        "name": "Sonamarg",
+        "copy": "Continuez dans une haute vallee de ruisseaux glaciaires et de sommets escarpes. La route s’acheve sous la ligne des neiges.",
+        "best_season": "De la fin du printemps au debut de l’automne."
+      }
+    }
+  }
+}\n

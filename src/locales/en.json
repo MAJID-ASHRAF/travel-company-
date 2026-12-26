@@ -1,0 +1,80 @@
+{
+  "RootLayout": {
+    "home_link": "Home",
+    "about_link": "About",
+    "sign_in_link": "Sign in",
+    "sign_up_link": "Sign up"
+  },
+  "BaseTemplate": {
+    "description": "Thoughtful journeys, expertly planned",
+    "footer_text": "© {year} {name}. Made with <author></author>.",
+    "main_navigation_label": "Main navigation"
+  },
+  "SignIn": {
+    "meta_title": "Sign in",
+    "meta_description": "Seamlessly sign in to your account with our user-friendly login process."
+  },
+  "SignUp": {
+    "meta_title": "Sign up",
+    "meta_description": "Effortlessly create an account through our intuitive sign-up process."
+  },
+  "DashboardLayout": {
+    "meta_title": "Dashboard",
+    "meta_description": "Manage your account from the dashboard.",
+    "dashboard_link": "Dashboard",
+    "user_profile_link": "Manage your account",
+    "sign_out": "Sign out"
+  },
+  "LocaleSwitcher": {
+    "change_language": "Change language"
+  },
+  "JourneyPage": {
+    "meta_title": "One valley, one journey | Avenue Travel",
+    "meta_description": "Follow a scroll-driven preview through a five-stop journey in Kashmir.",
+    "scroll_region_label": "Scroll through the Kashmir journey preview",
+    "route_label": "Kashmir · five stops",
+    "checkpoint_label": "Path checkpoint {number}",
+    "placeholder_copy": "Camera path placeholder. Location details will follow your review.",
+    "best_season_label": "Best season",
+    "season_label": "Choose a season",
+    "seasons": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "autumn": "Autumn",
+      "winter": "Winter"
+    },
+    "scroll_hint": "Scroll to move along the route",
+    "plan_trip": "Plan this trip",
+    "enquiry_label": "Final stop",
+    "enquiry_title": "Trip enquiry",
+    "enquiry_placeholder": "Enquiry panel placeholder. Booking details will be added after the route review.",
+    "loading": "Loading the valley…",
+    "stops": {
+      "opening": {
+        "name": "The Kashmir Valley",
+        "copy": "Begin above a sea of clouds, where snow peaks open toward the valley. Follow the mountains down to the water.",
+        "best_season": "Spring through autumn."
+      },
+      "srinagar": {
+        "name": "Srinagar",
+        "copy": "Cross Dal Lake by shikara, between carved houseboats and island gardens. The Zabarwan foothills frame the water.",
+        "best_season": "Spring for the gardens, or autumn for chinar colour."
+      },
+      "gulmarg": {
+        "name": "Gulmarg",
+        "copy": "Ride above cedar forests toward open snowfields and wide mountain views. In warmer months, alpine meadows take their place.",
+        "best_season": "Winter for snow; summer for meadows."
+      },
+      "pahalgam": {
+        "name": "Pahalgam",
+        "copy": "Follow the Lidder River through pine woods and a broad green valley. Take the mountain road at an unhurried pace.",
+        "best_season": "Late spring through early autumn."
+      },
+      "sonamarg": {
+        "name": "Sonamarg",
+        "copy": "Continue into a high valley of glacier-fed streams and dramatic peaks. The road ends beneath the snow line.",
+        "best_season": "Late spring through early autumn."
+      }
+    }
+  }
+}
