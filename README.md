@@ -56,9 +56,10 @@ npm run build:next
 npm run start
 ```
 
-For a deployment that should apply database migrations before building, configure `DATABASE_URL` and run:
+Vercel and other build platforms can use the standard `npm run build` command without connecting to the database during compilation. Apply database migrations separately as part of your deployment workflow:
 
 ```bash
+npm run db:migrate
 npm run build
 ```
 
