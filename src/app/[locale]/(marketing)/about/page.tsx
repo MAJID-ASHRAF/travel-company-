@@ -14,19 +14,19 @@ export default async function AboutPage(props: { params: Promise<{ locale: strin
       <section className="grid items-center gap-10 lg:grid-cols-2">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8d8069]">Our story</p>
-          <h1 className="mt-3 text-5xl font-semibold tracking-tight">Travel with meaning, not a checklist.</h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+          <h1 className="mt-3 text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">Travel with meaning, not a checklist.</h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:mt-6 sm:text-lg sm:leading-8">
             Avenue Travel creates intimate journeys for curious people. We work with independent guides,
             family-run stays and local experts to reveal the heart of each destination.
           </p>
         </div>
         <img
-          className="h-[480px] w-full rounded-[28px] object-cover"
+          className="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-auto sm:h-[480px] sm:rounded-[28px]"
           src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1200&q=85"
           alt="Friends traveling together"
         />
       </section>
-      <section className="grid gap-6 py-16 md:grid-cols-3">
+      <section className="grid gap-5 py-10 sm:gap-6 sm:py-16 md:grid-cols-3">
         {[
           ['01', 'Travel slowly', 'Unhurried itineraries create time for spontaneous conversations and real discovery.'],
           ['02', 'Choose locally', 'Our hosts, guides and makers keep more of the travel experience in local hands.'],

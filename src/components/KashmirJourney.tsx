@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import * as THREE from 'three';
+import { Link } from '@/libs/I18nNavigation';
+import { NorthKashmirSection } from '@/components/NorthKashmirSection';
 import {
   basePhotos,
   seasonKeys,
@@ -77,6 +79,8 @@ function PictureLayer(props: {
 /** Shows the scroll-driven Kashmir photo journey. */
 export function KashmirJourney(props: { siteName: string; availableSeasons: SeasonKey[] }) {
   const t = useTranslations('JourneyPage');
+  const navigation = useTranslations('RootLayout');
+  const template = useTranslations('BaseTemplate');
   const sceneRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const drawRouteRef = useRef<(() => void) | null>(null);
@@ -86,6 +90,7 @@ export function KashmirJourney(props: { siteName: string; availableSeasons: Seas
   const [frame, setFrame] = useState(frameRef.current);
   const [sceneReady, setSceneReady] = useState(false);
   const [activeStop, setActiveStop] = useState(0);
+  const [isJourneyVisible, setIsJourneyVisible] = useState(true);
   const [season, setSeason] = useState<SeasonKey>('spring');
   const [isMobile, setIsMobile] = useState(false);
   const [supportsAvif, setSupportsAvif] = useState(false);
@@ -230,6 +235,7 @@ export function KashmirJourney(props: { siteName: string; availableSeasons: Seas
 
     const onScroll = () => {
       const length = scrollRoot.clientHeight * (stopKeys.length - 1);
+      setIsJourneyVisible(scrollRoot.scrollTop < scrollRoot.clientHeight * stopKeys.length);
       progress = length > 0 ? THREE.MathUtils.clamp(scrollRoot.scrollTop / length, 0, 1) : 0;
       reportStop(progress);
       const segment = progress * (stopKeys.length - 1);
@@ -393,8 +399,29 @@ export function KashmirJourney(props: { siteName: string; availableSeasons: Seas
         aria-label={t('scroll_region_label')}
         tabIndex={0}
       >
-        {props.availableSeasons.length > 0 && (
-          <nav className="pointer-events-none fixed inset-x-0 top-4 z-[63] flex justify-end px-4 sm:top-6 sm:px-10" aria-label={t('season_label')}>
+        {isJourneyVisible && <div className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[64] px-3 sm:hidden">
+          <details className="relative w-fit">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-full border border-white/35 bg-[#172e3b]/65 px-4 text-xs font-bold text-white shadow-lg backdrop-blur-md">
+              {navigation('menu_label')}
+            </summary>
+            <nav
+              className="absolute left-0 z-[65] mt-2 w-56 rounded-2xl border border-white/20 bg-[#173242]/95 p-3 shadow-xl backdrop-blur-md"
+              aria-label={template('main_navigation_label')}
+            >
+              <ul className="flex flex-col gap-1 text-sm font-semibold text-white">
+                <li><Link className="block rounded-xl px-3 py-3 hover:bg-white/10" href="/">{navigation('home_link')}</Link></li>
+                <li><Link className="block rounded-xl px-3 py-3 hover:bg-white/10" href="/destinations/">{navigation('destinations_link')}</Link></li>
+                <li><Link className="block rounded-xl px-3 py-3 hover:bg-white/10" href="/tours/">{navigation('tours_link')}</Link></li>
+                <li><Link className="block rounded-xl px-3 py-3 hover:bg-white/10" href="/about/">{navigation('about_link')}</Link></li>
+                <li><Link className="block rounded-xl px-3 py-3 hover:bg-white/10" href="/faq/">{navigation('faq_link')}</Link></li>
+                <li><Link className="block rounded-xl px-3 py-3 hover:bg-white/10" href="/contact/">{navigation('contact_link')}</Link></li>
+              </ul>
+            </nav>
+          </details>
+        </div>}
+
+        {isJourneyVisible && props.availableSeasons.length > 0 && (
+          <nav className="pointer-events-none fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[63] flex justify-end px-3 sm:top-6 sm:px-10" aria-label={t('season_label')}>
             <div className="pointer-events-auto flex gap-0.5 rounded-full border border-white/30 bg-[#172e3b]/45 p-1 shadow-lg backdrop-blur-md">
               {seasonKeys.filter((seasonKey) => props.availableSeasons.includes(seasonKey)).map((seasonKey) => (
                 <button
@@ -402,7 +429,7 @@ export function KashmirJourney(props: { siteName: string; availableSeasons: Seas
                   type="button"
                   aria-pressed={season === seasonKey}
                   onClick={() => void selectSeason(seasonKey)}
-                  className={`rounded-full px-2.5 py-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:px-3 sm:text-[10px] ${
+                  className={`min-h-11 rounded-full px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition sm:px-3 ${
                     season === seasonKey ? 'bg-[#f3eee3] text-[#193442]' : 'text-white/80 hover:bg-white/15'
                   }`}
                 >
@@ -413,16 +440,16 @@ export function KashmirJourney(props: { siteName: string; availableSeasons: Seas
           </nav>
         )}
 
-        {props.availableSeasons.includes(season) && (
+        {isJourneyVisible && props.availableSeasons.includes(season) && (
           <div className={`season-particles season-particles--${season} pointer-events-none fixed inset-0 z-[62]`} aria-hidden="true">
             {Array.from({ length: 18 }, (_, index) => <span key={index} />)}
           </div>
         )}
 
-        <div className="pointer-events-none fixed inset-x-0 bottom-3 top-auto z-[62] mx-auto max-w-7xl translate-y-0 px-3 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 sm:px-10">
+        {isJourneyVisible && <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] top-auto z-[62] mx-auto max-w-7xl translate-y-0 px-3 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 sm:px-10">
           <div
             key={activeStop}
-            className="journey-card pointer-events-auto ml-auto max-w-[430px] rounded-[2px] border border-l-[#e2c18c]/80 bg-[#173242]/64 px-4 py-3 shadow-[0_30px_80px_rgba(4,14,20,0.38),0_8px_24px_rgba(4,14,20,0.22)] backdrop-blur-sm sm:px-8 sm:py-7"
+            className="journey-card pointer-events-auto ml-auto max-w-[430px] rounded-2xl border border-l-[#e2c18c]/80 bg-[#173242]/88 px-4 py-4 shadow-[0_30px_80px_rgba(4,14,20,0.38),0_8px_24px_rgba(4,14,20,0.22)] backdrop-blur-md sm:px-8 sm:py-7"
             onPointerMove={handleCardPointerMove}
             onPointerLeave={resetCardTilt}
           >
@@ -442,7 +469,7 @@ export function KashmirJourney(props: { siteName: string; availableSeasons: Seas
               </p>
               <a
                 href="#trip-enquiry"
-                className="journey-card-raised pointer-events-auto inline-flex shrink-0 rounded-full border border-white/60 bg-[#f3eee3]/90 px-3 py-2 text-[11px] font-bold tracking-wide text-[#193442] shadow-lg backdrop-blur transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-4 sm:py-2.5 sm:text-xs"
+                className="journey-card-raised pointer-events-auto inline-flex min-h-11 shrink-0 items-center rounded-full border border-white/60 bg-[#f3eee3]/90 px-4 py-3 text-xs font-bold tracking-wide text-[#193442] shadow-lg backdrop-blur transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-4 sm:py-2.5"
               >
                 {t('plan_trip')}
               </a>
@@ -451,7 +478,7 @@ export function KashmirJourney(props: { siteName: string; availableSeasons: Seas
               {t('scroll_hint')}
             </p>
           </div>
-        </div>
+        </div>}
 
         <main className="relative z-[61]">
           {stopKeys.map((stopKey, index) => (
@@ -470,6 +497,7 @@ export function KashmirJourney(props: { siteName: string; availableSeasons: Seas
               </div>
             </section>
           ))}
+          <NorthKashmirSection scrollRootRef={scrollRef} />
           <section
             id="trip-enquiry"
             className="journey-stop relative flex min-h-svh items-center px-6 py-28 sm:px-10"

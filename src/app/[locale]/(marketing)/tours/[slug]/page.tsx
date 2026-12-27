@@ -26,13 +26,13 @@ export default async function TourPage(props: TourPageProps) {
   if (!tour) notFound();
 
   return (
-    <article className="py-8">
+    <article className="py-5 sm:py-8">
       <Link href="/tours/" className="text-sm font-bold text-slate-500 hover:text-slate-900">← All tours</Link>
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_.6fr]">
-        <img className="h-[520px] w-full rounded-[28px] object-cover" src={tour.image} alt={tour.name} />
-        <aside className="h-fit rounded-[28px] border border-slate-200 p-7">
+      <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-8 lg:grid-cols-[1.4fr_.6fr]">
+        <img className="h-[360px] w-full rounded-2xl object-cover sm:h-[520px] sm:rounded-[28px]" src={tour.image} alt={tour.name} />
+        <aside className="h-fit rounded-2xl border border-slate-200 p-5 sm:rounded-[28px] sm:p-7">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{tour.destination} · {tour.style}</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight">{tour.name}</h1>
+          <h1 className="mt-3 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">{tour.name}</h1>
           <p className="mt-5 leading-7 text-slate-600">{tour.summary}</p>
           <dl className="mt-7 grid grid-cols-2 gap-5 border-t border-slate-200 pt-6">
             <div><dt className="text-xs text-slate-500">Duration</dt><dd className="mt-1 font-semibold">{tour.duration}</dd></div>
@@ -43,7 +43,7 @@ export default async function TourPage(props: TourPageProps) {
           <Link href="/contact/" className="mt-6 block rounded-full bg-[#17231c] px-5 py-3 text-center text-sm font-bold text-white">Plan this trip</Link>
         </aside>
       </div>
-      <section className="grid gap-10 py-16 md:grid-cols-3">
+      <section className="grid gap-7 py-10 sm:gap-10 sm:py-16 md:grid-cols-3">
         {[
           ['A warm welcome', 'Arrive to a private transfer and a thoughtfully chosen first evening.'],
           ['Local perspective', 'Meet experts, makers and hosts who know the destination personally.'],

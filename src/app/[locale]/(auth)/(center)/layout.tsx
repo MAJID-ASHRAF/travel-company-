@@ -7,5 +7,5 @@ export default async function CenteredLayout(props: {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  return <div className="flex min-h-screen items-center justify-center">{props.children}</div>;
+  return <div className="flex min-h-svh items-center justify-center p-4 sm:p-6">{props.children}</div>;
 }

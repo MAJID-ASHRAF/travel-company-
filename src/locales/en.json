@@ -1,11 +1,17 @@
 {
   "RootLayout": {
     "home_link": "Home",
+    "destinations_link": "Destinations",
+    "tours_link": "Tours",
     "about_link": "About",
+    "faq_link": "FAQ",
+    "contact_link": "Contact",
+    "menu_label": "Menu",
     "sign_in_link": "Sign in",
     "sign_up_link": "Sign up"
   },
   "BaseTemplate": {
+    "menu_label": "Menu",
     "description": "Thoughtful journeys, expertly planned",
     "footer_text": "© {year} {name}. Made with <author></author>.",
     "main_navigation_label": "Main navigation"

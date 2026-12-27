@@ -25,34 +25,34 @@ export default async function ToursPage(props: ToursPageProps) {
   );
 
   return (
-    <div className="py-10">
+    <div className="py-6 sm:py-10">
       <header className="max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8d8069]">Find your journey</p>
-        <h1 className="mt-3 text-5xl font-semibold tracking-tight">Tours for the curious traveler</h1>
-        <p className="mt-5 text-lg leading-8 text-slate-600">Small groups, characterful stays and a generous amount of free time.</p>
+        <h1 className="mt-3 text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">Tours for the curious traveler</h1>
+        <p className="mt-4 text-base leading-7 text-slate-600 sm:mt-5 sm:text-lg sm:leading-8">Small groups, characterful stays and a generous amount of free time.</p>
       </header>
 
-      <form className="mt-10 flex flex-wrap gap-3 rounded-2xl border border-slate-200 p-4" method="get">
-        <select name="region" defaultValue={filters.region ?? ''} className="rounded-full border border-slate-200 px-4 py-2 text-sm">
+      <form className="mt-7 flex flex-col gap-3 rounded-2xl border border-slate-200 p-3 sm:mt-10 sm:flex-row sm:p-4" method="get">
+        <select name="region" defaultValue={filters.region ?? ''} className="min-h-11 w-full rounded-full border border-slate-200 px-4 text-sm sm:w-auto">
           <option value="">All regions</option>
           {regions.map((region) => <option key={region}>{region}</option>)}
         </select>
-        <select name="style" defaultValue={filters.style ?? ''} className="rounded-full border border-slate-200 px-4 py-2 text-sm">
+        <select name="style" defaultValue={filters.style ?? ''} className="min-h-11 w-full rounded-full border border-slate-200 px-4 text-sm sm:w-auto">
           <option value="">All styles</option>
           {styles.map((style) => <option key={style}>{style}</option>)}
         </select>
-        <button className="rounded-full bg-[#17231c] px-5 py-2 text-sm font-bold text-white" type="submit">Apply filters</button>
+        <button className="min-h-11 w-full rounded-full bg-[#17231c] px-5 text-sm font-bold text-white sm:w-auto" type="submit">Apply filters</button>
       </form>
 
-      <p className="mt-8 text-sm text-slate-500">{filteredTours.length} journeys found</p>
-      <div className="mt-5 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+      <p className="mt-6 text-sm text-slate-500 sm:mt-8">{filteredTours.length} journeys found</p>
+      <div className="mt-4 grid gap-6 sm:mt-5 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
         {filteredTours.map((tour) => (
           <Link key={tour.slug} href={`/tours/${tour.slug}/`} className="group border-b border-slate-200 pb-6">
             <div className="overflow-hidden rounded-2xl">
-              <img className="h-72 w-full object-cover transition duration-500 group-hover:scale-105" src={tour.image} alt={tour.name} />
+              <img className="h-60 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-72" src={tour.image} alt={tour.name} />
             </div>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{tour.destination} · {tour.duration}</p>
-            <h2 className="mt-2 text-2xl font-semibold">{tour.name}</h2>
+            <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-500 sm:mt-5">{tour.destination} · {tour.duration}</p>
+            <h2 className="mt-2 text-xl font-semibold sm:text-2xl">{tour.name}</h2>
             <div className="mt-4 flex items-center justify-between text-sm">
               <span><strong>${tour.price.toLocaleString()}</strong> per person</span>
               <span>★ {tour.rating} ({tour.reviews})</span>

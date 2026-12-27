@@ -1,13 +1,19 @@
 {
   "RootLayout": {
     "home_link": "Accueil",
+    "destinations_link": "Destinations",
+    "tours_link": "Circuits",
     "about_link": "A propos",
+    "faq_link": "FAQ",
+    "contact_link": "Contact",
+    "menu_label": "Menu",
     "counter_link": "Compteur",
     "portfolio_link": "Portfolio",
     "sign_in_link": "Se connecter",
     "sign_up_link": "S'inscrire"
   },
   "BaseTemplate": {
+    "menu_label": "Menu",
     "description": "Code de d?marrage pour Next.js avec Tailwind CSS",
     "footer_text": "? {year} {name}. Fait avec <author></author>.",
     "main_navigation_label": "Navigation principale"

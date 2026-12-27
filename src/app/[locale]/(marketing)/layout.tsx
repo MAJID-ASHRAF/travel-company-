@@ -26,12 +26,12 @@ export default async function Layout(props: {
             </li>
             <li>
               <Link href="/destinations/" className="text-slate-600 transition hover:text-slate-950">
-                Destinations
+                {t('destinations_link')}
               </Link>
             </li>
             <li>
               <Link href="/tours/" className="text-slate-600 transition hover:text-slate-950">
-                Tours
+                {t('tours_link')}
               </Link>
             </li>
             <li>
@@ -41,12 +41,12 @@ export default async function Layout(props: {
             </li>
             <li>
               <Link href="/faq/" className="text-slate-600 transition hover:text-slate-950">
-                FAQ
+                {t('faq_link')}
               </Link>
             </li>
             <li>
               <Link href="/contact/" className="text-slate-600 transition hover:text-slate-950">
-                Contact
+                {t('contact_link')}
               </Link>
             </li>
           </>
@@ -59,7 +59,7 @@ export default async function Layout(props: {
           </>
         }
       >
-        <div className="py-5 text-xl [&_p]:my-6">{props.children}</div>
+        <div className="py-3 sm:py-5">{props.children}</div>
       </BaseTemplate>
     </>
   );

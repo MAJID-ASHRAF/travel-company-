@@ -27,19 +27,19 @@ export default async function DestinationPage(props: DestinationPageProps) {
   const relatedTours = tours.filter((tour) => tour.destination === destination.name);
 
   return (
-    <article className="py-8">
+    <article className="py-5 sm:py-8">
       <Link href="/destinations/" className="text-sm font-bold text-slate-500 hover:text-slate-900">← All destinations</Link>
-      <section className="relative mt-6 h-[520px] overflow-hidden rounded-[28px]">
+      <section className="relative mt-5 h-[400px] overflow-hidden rounded-2xl sm:mt-6 sm:h-[520px] sm:rounded-[28px]">
         <img className="h-full w-full object-cover" src={destination.image} alt={destination.name} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
-        <div className="absolute bottom-0 left-0 max-w-2xl p-8 text-white sm:p-12">
+        <div className="absolute bottom-0 left-0 max-w-2xl p-5 text-white sm:p-12">
           <p className="text-xs font-bold uppercase tracking-[0.18em]">{destination.region}</p>
-          <h1 className="mt-3 text-5xl font-semibold">{destination.name}</h1>
-          <p className="mt-4 text-lg text-white/90">{destination.description}</p>
+          <h1 className="mt-3 text-4xl leading-tight font-semibold sm:text-5xl">{destination.name}</h1>
+          <p className="mt-3 text-base text-white/90 sm:mt-4 sm:text-lg">{destination.description}</p>
         </div>
       </section>
-      <section className="py-16">
-        <h2 className="text-3xl font-semibold">Journeys in {destination.name}</h2>
+      <section className="py-10 sm:py-16">
+        <h2 className="text-2xl font-semibold sm:text-3xl">Journeys in {destination.name}</h2>
         {relatedTours.length > 0 ? (
           <div className="mt-7 grid gap-6 md:grid-cols-2">
             {relatedTours.map((tour) => (
